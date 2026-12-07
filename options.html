@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Any Video Downloader settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main aria-labelledby="title">
+    <header>
+      <img src="icons/icon-48.png" alt="" width="40" height="40">
+      <h1 id="title">Any Video Downloader settings</h1>
+    </header>
+    <section aria-labelledby="hls-heading">
+      <h2 id="hls-heading">Streams (HLS)</h2>
+      <label>Default quality
+        <select id="quality">
+          <option value="highest">Highest available</option>
+          <option value="lowest">Lowest available</option>
+        </select>
+      </label>
+      <label>Default file format
+        <select id="format">
+          <option value="mp4">MP4</option>
+          <option value="ts">MPEG-TS</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="renditions"> Expand renditions and other playlists by default</label>
+      <p class="note">The blue download button saves with these defaults. Use a row’s menu to choose another quality or format for a single download.</p>
+    </section>
+    <section aria-labelledby="lists-heading">
+      <h2 id="lists-heading">Downloads list</h2>
+      <p class="note">The Downloads tab lists only files saved by this extension. It clears itself every time the browser restarts. Clearing it never deletes files.</p>
+    </section>
+    <p id="saved" role="status" hidden>Saved</p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

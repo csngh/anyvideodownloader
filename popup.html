@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Any Video Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+    <symbol id="settings-icon" viewBox="0 0 24 24"><path d="m10 3-.6 2.6-2 .9-2.5-1-2 3.5L5 11v2l-2.1 2 2 3.5 2.6-1 1.9.9L10 21h4l.6-2.6 2-.9 2.5 1 2-3.5-2.1-2v-2l2.1-2-2-3.5-2.6 1-1.9-.9L14 3z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <main aria-labelledby="app-title">
+    <header class="app-header">
+      <span class="app-icon"><svg aria-hidden="true"><use href="#download-icon"/></svg></span>
+      <h1 id="app-title">Any Video Downloader</h1>
+      <button type="button" id="settings" class="icon-button" aria-label="Settings" title="Settings"><svg aria-hidden="true"><use href="#settings-icon"/></svg></button>
+    </header>
+
+    <div class="content">
+      <p id="detected-status" class="detected-status"><span class="indicator"></span><span id="detected-count">Looking for media…</span></p>
+      <div class="tabs" role="tablist" aria-label="Media">
+        <button type="button" role="tab" id="detected-tab" aria-controls="detected-panel" aria-selected="true"><span>Detected</span></button>
+        <button type="button" role="tab" id="downloads-tab" aria-controls="downloads-panel" aria-selected="false" tabindex="-1"><span>Downloads <b id="download-count" hidden></b></span></button>
+      </div>
+      <section id="detected-panel" role="tabpanel" aria-labelledby="detected-tab">
+        <div id="empty">
+          <p id="empty-title">Looking for media…</p>
+          <p id="empty-note" hidden>Start playing a video or audio file in this tab.</p>
+        </div>
+        <div id="media-browser">
+          <ul class="media-list" id="media" aria-label="Detected media"></ul>
+          <details id="other-streams" hidden>
+            <summary>Renditions and other HLS playlists <b id="other-count" class="count"></b></summary>
+            <ul class="media-list" id="renditions" aria-label="Renditions and other playlists"></ul>
+          </details>
+        </div>
+        <form id="stream-options" hidden aria-labelledby="stream-name">
+          <div class="options-header">
+            <h2 id="stream-name"></h2>
+            <button id="close-options" type="button" class="secondary">Close</button>
+          </div>
+          <label id="name-field" hidden>File name <input id="save-name" type="text" maxlength="220" spellcheck="false"></label>
+          <div class="options-fields">
+            <label class="stream-field">Quality <select id="quality"></select></label>
+            <label class="stream-field">File format
+              <select id="format"><option value="mp4">MP4</option><option value="ts">MPEG-TS</option></select>
+            </label>
+            <button id="save-stream" class="blue" type="submit">Save</button>
+          </div>
+        </form>
+      </section>
+      <section id="downloads-panel" role="tabpanel" aria-labelledby="downloads-tab" hidden>
+        <div class="list-actions">
+          <p id="downloads-empty">No downloads yet.</p>
+          <button type="button" id="clear-downloads" class="secondary" title="Clears this list. Saved files are kept." hidden>Clear downloads</button>
+        </div>
+        <ul id="download-list" aria-label="Downloads"></ul>
+      </section>
+    </div>
+
+    <footer id="activity" hidden>
+      <p id="status" role="status" hidden></p>
+      <div id="download-progress" hidden>
+        <p id="progress-label"></p>
+        <progress id="progress-bar" max="100" aria-labelledby="progress-label"></progress>
+      </div>
+    </footer>
+  </main>
+
+  <div id="row-menu" popover="auto" aria-label="Media actions">
+    <button type="button" data-action="options">Options</button>
+    <button type="button" data-action="edit">Rename</button>
+    <button type="button" data-action="dismiss">Dismiss</button>
+  </div>
+  <template id="media-card">
+    <li class="media-card">
+      <div class="row-copy">
+        <div class="card-title"><span class="filename"></span><span class="protocol" hidden></span></div>
+        <span class="metadata"></span>
+      </div>
+      <button class="primary blue" type="button" data-action="download" title="Download"><svg aria-hidden="true"><use href="#download-icon"/></svg></button>
+      <span class="unavailable" hidden>Unsupported</span>
+      <button class="icon-button more" type="button" data-action="menu" aria-controls="row-menu" aria-expanded="false" title="More actions">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="dots"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+    </li>
+  </template>
+  <template id="thumbnail">
+    <span class="thumbnail" aria-hidden="true">
+      <span class="play-mark"><svg><use href="#play-icon"/></svg></span>
+      <span class="duration" hidden></span>
+    </span>
+  </template>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
